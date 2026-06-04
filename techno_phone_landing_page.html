@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكنو فون | عالم التكنولوجيا بين يديك</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.15);
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Variables */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --border-color: #334155;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --nav-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navbar & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .theme-toggle .fa-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .fa-sun { display: block; }
+
+        .btn-call {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .btn-call:hover {
+            opacity: 0.9;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 22px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Panel */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100%;
+            background-color: var(--bg-card);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 1001;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            align-self: flex-start;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .mobile-nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .mobile-menu-overlay.show {
+            display: block;
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 100px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: calc(100vh - 80px);
+            margin-top: 80px;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background-color: var(--accent-glow);
+            color: var(--accent-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 35px;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-glow);
+            color: var(--accent-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .product-img {
+            background-color: var(--bg-secondary);
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .product-img img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #ef4444;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            color: #f59e0b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        .btn-order-whatsapp {
+            background-color: #25d366;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Testimonials Section */
+        .testimonials-container {
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 30px;
+            animation: scroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .testimonials-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-350px * 3 - 90px)); }
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            width: 350px;
+        }
+
+        .client-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .client-meta h4 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .client-meta span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* Map & Contact Section */
+        .contact-wrapper {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .map-container {
+            flex: 1.5;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Sync dark mode look with pseudo dark layer over iframe if desired, here we keep it clean */
+        .contact-info-box {
+            flex: 1;
+            min-width: 280px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+
+        .info-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .info-text p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        /* Footer & WhatsApp Floating Button */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                margin-top: 60px;
+                padding-top: 40px;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 34px;
+            }
+            .section-title h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bolt-lightning"></i> تكنو<span>فون</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#testimonials">آراء العملاء</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <a href="tel:+123456789" class="btn-call"><i class="fa-solid fa-phone"></i> اتصل الآن</a>
+                <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <ul class="mobile-nav-links">
+            <li><a href="#" class="mobile-link">الرئيسية</a></li>
+            <li><a href="#services" class="mobile-link">خدماتنا</a></li>
+            <li><a href="#products" class="mobile-link">المنتجات</a></li>
+            <li><a href="#testimonials" class="mobile-link">آراء العملاء</a></li>
+            <li><a href="#contact" class="mobile-link">اتصل بنا</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">✨ الاختيار الأول للهواتف الذكية</div>
+            <h1>عالم التكنولوجيا بين يديك صيانة فورية وأحدث الأجهزة</h1>
+            <p>في تكنو فون، نضمن لك جودة الهواتف الأصلية، وأسرع خدمات الصيانة على أيدي محترفين بضمان معتمد.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn-primary">تصفح الأجهزة المتاحة <i class="fa-solid fa-arrow-left"></i></a>
+                <a href="https://wa.me/123456789?text=مرحباً%20تكنو%20فون،%20أود%20حجز%20موعد%20لصيانة%20هاتفي" target="_blank" class="btn-secondary">احجز موعد صيانة</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- Mockup representative visual placeholder icon/box setup -->
+            <div style="background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%); width: 350px; height: 350px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-mobile-screen-button" style="font-size: 180px; color: var(--accent-color); filter: drop-shadow(0 0 20px var(--accent-color));"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title">
+            <h2>خدماتنا الاحترافية</h2>
+            <p>كل ما يحتاجه هاتفك الذكي في مكان واحد وبأعلى جودة</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3>الصيانة الفورية</h3>
+                <p>إصلاح الشاشات، تغيير البطاريات، ومعالجة أعطال البوردة المعقدة بقطع غيار أصلية 100% مع ضمان حقيقي.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+                <h3>بيع الهواتف والملحقات</h3>
+                <p>تشكيلة واسعة من أحدث الهواتف الذكية والإكسسوارات والسماعات الأصلية بأسعار تنافسية للغاية.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-arrow-rotate-left"></i></div>
+                <h3>الشراء والاستبدال</h3>
+                <p>قيم هاتفك القديم بشكل عادل واستبدله بأحدث جهاز مع دفع الفارق بسهولة وبأفضل أسعار السوق.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="section-title">
+            <h2>المنتجات المميزة</h2>
+            <p>اطلبها الآن مباشرة عبر الواتساب لتصلك أينما كنت</p>
+        </div>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fa-solid fa-mobile-screen" style="font-size: 80px; color: var(--text-secondary);"></i>
+                    <div class="product-badge">جديد</div>
+                </div>
+                <div class="product-info">
+                    <h3>آيفون 15 برو ماكس (أصلي)</h3>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">1,200 $</span>
+                        <a href="https://wa.me/123456789?text=مرحباً%20تكنو%20فون،%20أود%20طلب%20آيفون%2015%20برو%20ماكس" target="_blank" class="btn-order-whatsapp" title="اطلب عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fa-solid fa-mobile-button" style="font-size: 80px; color: var(--text-secondary);"></i>
+                </div>
+                <div class="product-info">
+                    <h3>سامسونج جالاكسي S24 أولترا</h3>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">1,050 $</span>
+                        <a href="https://wa.me/123456789?text=مرحباً%20تكنو%20فون،%20أود%20طلب%20سامسونج%20S24" target="_blank" class="btn-order-whatsapp" title="اطلب عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fa-solid fa-headphones" style="font-size: 80px; color: var(--text-secondary);"></i>
+                    <div class="product-badge">الأكثر مبيعاً</div>
+                </div>
+                <div class="product-info">
+                    <h3>سماعات AirPods Pro 2</h3>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">240 $</span>
+                        <a href="https://wa.me/123456789?text=مرحباً%20تكنو%20فون،%20أود%20طلب%20ايربودز%20برو" target="_blank" class="btn-order-whatsapp" title="اطلب عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="section-title">
+            <h2>آراء عملائنا الكرام</h2>
+            <p>نعتز بثقتكم ونعمل دائماً على تقديم أفضل تجربة</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonials-track">
+                <!-- Card 1 -->
+                <div class="testimonial-card">
+                    <div class="client-profile">
+                        <div class="client-avatar">أم</div>
+                        <div class="client-meta">
+                            <h4>أحمد محمد</h4>
+                            <span>عميل صيانة مخلص</span>
+                        </div>
+                    </div>
+                    <p>"أفضل محل صيانة موبايلات في المنطقة بدون منافس. استلمت هاتف آيفون بعد تغيير الشاشة في نصف ساعة فقط والقطعة أصلية واللمس ممتاز جداً."</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="testimonial-card">
+                    <div class="client-profile">
+                        <div class="client-avatar">سع</div>
+                        <div class="client-meta">
+                            <h4>سارة علي</h4>
+                            <span>مشتري هاتف ذكي</span>
+                        </div>
+                    </div>
+                    <p>"تعامل راقي جداً وأمانة في توضيح حالة الأجهزة المستعملة. اشتريت من عندهم جهاز سامسونج وطلع بحالة الوكالة والعر ممتاز مقارنة بالسوق."</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="testimonial-card">
+                    <div class="client-profile">
+                        <div class="client-avatar">مح</div>
+                        <div class="client-meta">
+                            <h4>محمود حسن</h4>
+                            <span>عميل استبدال</span>
+                        </div>
+                    </div>
+                    <p>"قمت بعملية استبدال لهاتفي القديم وحصلت على تقييم عادل جداً وسعر ممتاز، الإجراءات لم تستغرق سوى دقائق معدودة. شكراً تكنو فون."</p>
+                </div>
+                <!-- Duplicate for loop -->
+                <div class="testimonial-card">
+                    <div class="client-profile">
+                        <div class="client-avatar">أم</div>
+                        <div class="client-meta">
+                            <h4>أحمد محمد</h4>
+                            <span>عميل صيانة مخلص</span>
+                        </div>
+                    </div>
+                    <p>"أفضل محل صيانة موبايلات في المنطقة بدون منافس. استلمت هاتف آيفون بعد تغيير الشاشة في نصف ساعة فقط والقطعة أصلية واللمس ممتاز جداً."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Contact Section -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>موقعنا وتواصلنا</h2>
+            <p>تفضل بزيارتنا أو تواصل معنا مباشرة لأي استفسار</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="map-container">
+                <!-- Embedded Google Map centered globally/flexible -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3451.7431189437146!2d31.2357116!3d30.0444196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f131!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAyJzM5LjkiTiAzMcKwMTQnMDguNiJF!5e0!3m2!1sar!2seg!4v1680000000000!5m2!1sar!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="contact-info-box">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="info-text">
+                        <h4>العنوان بالتفصيل</h4>
+                        <p>شارع التكنولوجيا الرئيسي، وسط المدينة، بجوار المجمع التجاري.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4>مواعيد العمل</h4>
+                        <p>يومياً من الساعة 10:00 صباحاً حتى 11:00 مساءً.</p>
+                        <p>يوم الجمعة: من 2:00 ظهراً حتى 11:00 مساءً.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4>الدعم الفني والبريد الالكتروني</h4>
+                        <p>support@technophone.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="#" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="انستغرام"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="تيك توك"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <p>© 2026 جميع الحقوق محفوظة لمتجر تكنو فون. تم التصميم باحترافية.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/123456789?text=مرحباً%20تكنو%20فون،%20أريد%20الاستفسار%20عن%20أحد%20الخدمات" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        // Dark / Light Mode Setup
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const bodyElement = document.body;
+
+        // System or default preference loading
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = bodyElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                bodyElement.setAttribute('data-theme', 'light');
+            } else {
+                bodyElement.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // Mobile Menu Drawer Controls
+        const menuBtn = document.getElementById('menuBtn');
+        const menuCloseBtn = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('open');
+            menuOverlay.classList.toggle('show');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        menuCloseBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+</html>
